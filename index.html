@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090611">
+<meta name="theme-color" content="#08060e">
 <title>AB FITNESS</title>
 
 <style>
@@ -24,19 +24,26 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow-x: hidden;
 }
 
 .container {
   width: 100%;
   max-width: 500px;
-  padding: 35px 25px;
+  padding: 30px 25px;
   text-align: center;
-  animation: entrada 1.2s ease;
+}
+
+.tela {
+  display: none;
+  animation: entrada .6s ease;
+}
+
+.tela.ativa {
+  display: block;
 }
 
 .logo {
-  font-size: 48px;
+  font-size: 45px;
   font-weight: 900;
   letter-spacing: 3px;
   color: #bd83ff;
@@ -62,8 +69,7 @@ body {
 
 h1 {
   font-size: 27px;
-  margin-top: 55px;
-  letter-spacing: 1px;
+  margin-top: 50px;
 }
 
 .descricao {
@@ -77,7 +83,7 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 15px;
-  margin-top: 38px;
+  margin-top: 35px;
 }
 
 button {
@@ -94,10 +100,13 @@ button {
   transition: .3s;
 }
 
+button:active {
+  transform: scale(.97);
+}
+
 button:hover {
   background: #39145d;
   box-shadow: 0 0 20px #7525bd;
-  transform: scale(1.02);
 }
 
 .principal {
@@ -106,12 +115,14 @@ button:hover {
   box-shadow: 0 0 20px #7626bd66;
 }
 
-.principal:hover {
-  background: linear-gradient(100deg, #913df0, #bc70ff);
+.voltar {
+  margin-top: 22px;
+  border: none;
+  color: #b98af0;
 }
 
 footer {
-  margin-top: 55px;
+  margin-top: 45px;
   color: #71647f;
   font-size: 11px;
   letter-spacing: 2px;
@@ -120,17 +131,12 @@ footer {
 @keyframes entrada {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-@media (max-width: 400px) {
-  .logo { font-size: 40px; }
-  h1 { font-size: 23px; }
 }
 </style>
 </head>
@@ -139,42 +145,131 @@ footer {
 
 <main class="container">
 
-  <div class="logo">AB FITNESS</div>
+  <!-- TELA INICIAL -->
+  <section id="inicio" class="tela ativa">
 
-  <div class="linha"></div>
+    <div class="logo">AB FITNESS</div>
+    <div class="linha"></div>
 
-  <div class="subtitulo">
-    GESTÃO INTELIGENTE
-  </div>
+    <div class="subtitulo">GESTÃO INTELIGENTE</div>
 
-  <h1>BEM-VINDO AO<br>AB FITNESS</h1>
+    <h1>BEM-VINDO AO<br>AB FITNESS</h1>
 
-  <p class="descricao">
-    Sua academia. Sua gestão.<br>
-    Sua evolução.
-  </p>
+    <p class="descricao">
+      Sua academia. Sua gestão.<br>
+      Sua evolução.
+    </p>
 
-  <div class="botoes">
+    <div class="botoes">
+      <button class="principal" onclick="abrirTela('acesso')">
+        ENTRAR
+      </button>
 
-    <button class="principal" onclick="alert('TELA DE LOGIN EM DESENVOLVIMENTO')">
-      ENTRAR
+      <button onclick="abrirTela('cadastro')">
+        CRIAR CONTA
+      </button>
+
+      <button onclick="abrirTela('sobre')">
+        SOBRE O AB FITNESS
+      </button>
+    </div>
+
+  </section>
+
+  <!-- TELA DE ACESSO -->
+  <section id="acesso" class="tela">
+
+    <div class="logo">AB FITNESS</div>
+    <div class="linha"></div>
+
+    <h1>ESCOLHA SEU ACESSO</h1>
+
+    <p class="descricao">
+      Como deseja entrar no sistema?
+    </p>
+
+    <div class="botoes">
+
+      <button class="principal"
+      onclick="alert('LOGIN PESSOAL EM DESENVOLVIMENTO')">
+        ENTRAR COMO PESSOAL
+      </button>
+
+      <button
+      onclick="alert('LOGIN DE ACADEMIA EM DESENVOLVIMENTO')">
+        ENTRAR COMO ACADEMIA
+      </button>
+
+    </div>
+
+    <button class="voltar" onclick="abrirTela('inicio')">
+      ← VOLTAR
     </button>
 
-    <button onclick="alert('CADASTRO EM DESENVOLVIMENTO')">
-      CRIAR CONTA
+  </section>
+
+  <!-- TELA CADASTRO -->
+  <section id="cadastro" class="tela">
+
+    <div class="logo">AB FITNESS</div>
+    <div class="linha"></div>
+
+    <h1>CRIAR CONTA</h1>
+
+    <p class="descricao">
+      Escolha o tipo de cadastro.
+    </p>
+
+    <div class="botoes">
+      <button class="principal"
+      onclick="alert('CADASTRO PESSOAL EM DESENVOLVIMENTO')">
+        CONTA PESSOAL
+      </button>
+
+      <button
+      onclick="alert('CADASTRO DE ACADEMIA EM DESENVOLVIMENTO')">
+        CONTA ACADEMIA
+      </button>
+    </div>
+
+    <button class="voltar" onclick="abrirTela('inicio')">
+      ← VOLTAR
     </button>
 
-    <button onclick="alert('AB FITNESS - GESTÃO INTELIGENTE')">
-      SOBRE O AB FITNESS
+  </section>
+
+  <!-- TELA SOBRE -->
+  <section id="sobre" class="tela">
+
+    <div class="logo">AB FITNESS</div>
+    <div class="linha"></div>
+
+    <h1>SOBRE O SISTEMA</h1>
+
+    <p class="descricao">
+      Uma plataforma desenvolvida para facilitar
+      a gestão de academias, alunos e equipes.
+    </p>
+
+    <button class="voltar" onclick="abrirTela('inicio')">
+      ← VOLTAR
     </button>
 
-  </div>
+  </section>
 
-  <footer>
-    AB FITNESS © 2026
-  </footer>
+  <footer>AB FITNESS © 2026</footer>
 
 </main>
+
+<script>
+function abrirTela(id) {
+  document.querySelectorAll('.tela').forEach(tela => {
+    tela.classList.remove('ativa');
+  });
+
+  document.getElementById(id).classList.add('ativa');
+}
+</script>
 
 </body>
 </html>
