@@ -1,1 +1,180 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090611">
+<title>AB FITNESS</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 25%, #29104c 0%, transparent 55%),
+    #08060e;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  padding: 35px 25px;
+  text-align: center;
+  animation: entrada 1.2s ease;
+}
+
+.logo {
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #bd83ff;
+  text-shadow: 0 0 15px #852cff,
+               0 0 35px #852cff;
+}
+
+.linha {
+  width: 90px;
+  height: 3px;
+  background: #a34dff;
+  margin: 12px auto;
+  box-shadow: 0 0 12px #a34dff;
+  border-radius: 10px;
+}
+
+.subtitulo {
+  color: #c7b5df;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 15px;
+}
+
+h1 {
+  font-size: 27px;
+  margin-top: 55px;
+  letter-spacing: 1px;
+}
+
+.descricao {
+  color: #a99bbd;
+  font-size: 14px;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+.botoes {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 38px;
+}
+
+button {
+  width: 100%;
+  padding: 17px;
+  border-radius: 10px;
+  border: 1px solid #8544c9;
+  background: transparent;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: #39145d;
+  box-shadow: 0 0 20px #7525bd;
+  transform: scale(1.02);
+}
+
+.principal {
+  background: linear-gradient(100deg, #792bd0, #a64aff);
+  border: none;
+  box-shadow: 0 0 20px #7626bd66;
+}
+
+.principal:hover {
+  background: linear-gradient(100deg, #913df0, #bc70ff);
+}
+
+footer {
+  margin-top: 55px;
+  color: #71647f;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 400px) {
+  .logo { font-size: 40px; }
+  h1 { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <div class="logo">AB FITNESS</div>
+
+  <div class="linha"></div>
+
+  <div class="subtitulo">
+    GESTÃO INTELIGENTE
+  </div>
+
+  <h1>BEM-VINDO AO<br>AB FITNESS</h1>
+
+  <p class="descricao">
+    Sua academia. Sua gestão.<br>
+    Sua evolução.
+  </p>
+
+  <div class="botoes">
+
+    <button class="principal" onclick="alert('TELA DE LOGIN EM DESENVOLVIMENTO')">
+      ENTRAR
+    </button>
+
+    <button onclick="alert('CADASTRO EM DESENVOLVIMENTO')">
+      CRIAR CONTA
+    </button>
+
+    <button onclick="alert('AB FITNESS - GESTÃO INTELIGENTE')">
+      SOBRE O AB FITNESS
+    </button>
+
+  </div>
+
+  <footer>
+    AB FITNESS © 2026
+  </footer>
+
+</main>
+
+</body>
+</html>
