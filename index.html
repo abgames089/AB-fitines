@@ -3,273 +3,279 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08060e">
 <title>AB FITNESS</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;
+ background:radial-gradient(ellipse at 50% 15%,#29104c,transparent 55%),#08060e;
+ color:white;font-family:Arial,sans-serif;
+ display:flex;justify-content:center;align-items:center;
+ padding:20px;
 }
-
-body {
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 50% 25%, #29104c 0%, transparent 55%),
-    #08060e;
-  color: white;
-  font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.container{width:100%;max-width:460px;text-align:center}
+.tela{display:none;animation:entrada .45s ease}
+.tela.ativa{display:block}
+.logo{
+ font-size:39px;font-weight:900;letter-spacing:3px;
+ color:#bd83ff;text-shadow:0 0 15px #852cff,0 0 30px #852cff;
 }
-
-.container {
-  width: 100%;
-  max-width: 500px;
-  padding: 30px 25px;
-  text-align: center;
+.linha{width:85px;height:3px;background:#a34dff;margin:12px auto 25px;border-radius:10px}
+h1{font-size:24px;margin:25px 0 12px}
+.descricao{font-size:14px;color:#b8a9ca;line-height:1.6;margin-bottom:25px}
+.botoes{display:flex;flex-direction:column;gap:13px;margin-top:25px}
+button{
+ width:100%;padding:16px;border-radius:10px;
+ border:1px solid #8544c9;background:transparent;
+ color:white;font-weight:bold;letter-spacing:1px;
+ cursor:pointer;font-size:14px;transition:.2s;
 }
-
-.tela {
-  display: none;
-  animation: entrada .6s ease;
+button:active{transform:scale(.97)}
+button:hover{background:#39145d}
+.principal{background:linear-gradient(100deg,#792bd0,#a64aff);border:0}
+.voltar{border:0;color:#bd83ff;margin-top:12px}
+input{
+ width:100%;padding:15px;margin:7px 0;
+ background:#15101e;border:1px solid #49315f;
+ border-radius:9px;color:white;font-size:14px;outline:none;
 }
-
-.tela.ativa {
-  display: block;
+input:focus{border-color:#a34dff;box-shadow:0 0 10px #7626bd55}
+label{display:block;text-align:left;color:#cbb9df;font-size:12px;margin-top:12px}
+.grupo{text-align:left}
+.opcao{
+ display:flex;align-items:center;gap:10px;
+ border:1px solid #49315f;border-radius:10px;
+ padding:13px;margin-top:10px;text-align:left;
+ cursor:pointer;color:#e8def3;font-size:13px;
 }
-
-.logo {
-  font-size: 45px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  color: #bd83ff;
-  text-shadow: 0 0 15px #852cff,
-               0 0 35px #852cff;
+.opcao.selecionada{border-color:#a34dff;background:#241438}
+.visto{
+ display:none;color:#b77aff;font-size:20px;font-weight:bold;
+ margin-left:auto;
 }
-
-.linha {
-  width: 90px;
-  height: 3px;
-  background: #a34dff;
-  margin: 12px auto;
-  box-shadow: 0 0 12px #a34dff;
-  border-radius: 10px;
+.opcao.selecionada .visto{display:block}
+.aviso{
+ display:none;padding:13px;margin-top:15px;border-radius:9px;
+ background:#201532;border:1px solid #7542a9;
+ color:#dfcaff;font-size:13px;line-height:1.5;
 }
-
-.subtitulo {
-  color: #c7b5df;
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-top: 15px;
-}
-
-h1 {
-  font-size: 27px;
-  margin-top: 50px;
-}
-
-.descricao {
-  color: #a99bbd;
-  font-size: 14px;
-  margin-top: 12px;
-  line-height: 1.6;
-}
-
-.botoes {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  margin-top: 35px;
-}
-
-button {
-  width: 100%;
-  padding: 17px;
-  border-radius: 10px;
-  border: 1px solid #8544c9;
-  background: transparent;
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  cursor: pointer;
-  transition: .3s;
-}
-
-button:active {
-  transform: scale(.97);
-}
-
-button:hover {
-  background: #39145d;
-  box-shadow: 0 0 20px #7525bd;
-}
-
-.principal {
-  background: linear-gradient(100deg, #792bd0, #a64aff);
-  border: none;
-  box-shadow: 0 0 20px #7626bd66;
-}
-
-.voltar {
-  margin-top: 22px;
-  border: none;
-  color: #b98af0;
-}
-
-footer {
-  margin-top: 45px;
-  color: #71647f;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-@keyframes entrada {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.aviso.mostrar{display:block}
+.codigo{font-size:22px;letter-spacing:8px;text-align:center}
+footer{margin-top:35px;color:#71647f;font-size:10px;letter-spacing:2px}
+@keyframes entrada{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
 }
 </style>
 </head>
 
 <body>
-
 <main class="container">
 
-  <!-- TELA INICIAL -->
-  <section id="inicio" class="tela ativa">
+<!-- INÍCIO -->
+<section id="inicio" class="tela ativa">
+ <div class="logo">AB FITNESS</div>
+ <div class="linha"></div>
+ <p style="color:#c7b5df;letter-spacing:3px;font-size:11px">GESTÃO INTELIGENTE</p>
+ <h1>BEM-VINDO AO<br>AB FITNESS</h1>
+ <p class="descricao">Sua academia. Sua gestão.<br>Sua evolução.</p>
+ <div class="botoes">
+  <button class="principal" onclick="abrir('acesso')">ENTRAR</button>
+  <button onclick="abrir('cadastro')">CRIAR CONTA</button>
+  <button onclick="abrir('sobre')">SOBRE O AB FITNESS</button>
+ </div>
+</section>
 
-    <div class="logo">AB FITNESS</div>
-    <div class="linha"></div>
+<!-- ESCOLHA DE ACESSO -->
+<section id="acesso" class="tela">
+ <div class="logo">AB FITNESS</div><div class="linha"></div>
+ <h1>ESCOLHA SEU ACESSO</h1>
+ <p class="descricao">Como deseja entrar?</p>
+ <div class="botoes">
+  <button class="principal" onclick="mensagem('Login pessoal será conectado futuramente.')">ENTRAR COMO PESSOAL</button>
+  <button onclick="mensagem('Login de academia será conectado futuramente.')">ENTRAR COMO ACADEMIA</button>
+ </div>
+ <button class="voltar" onclick="abrir('inicio')">← VOLTAR</button>
+</section>
 
-    <div class="subtitulo">GESTÃO INTELIGENTE</div>
+<!-- ESCOLHA DE CADASTRO -->
+<section id="cadastro" class="tela">
+ <div class="logo">AB FITNESS</div><div class="linha"></div>
+ <h1>CRIAR CONTA</h1>
+ <p class="descricao">Escolha o tipo de cadastro.</p>
+ <div class="botoes">
+  <button class="principal" onclick="preparar('pessoal')">CONTA PESSOAL</button>
+  <button onclick="preparar('academia')">CONTA ACADEMIA</button>
+ </div>
+ <button class="voltar" onclick="abrir('inicio')">← VOLTAR</button>
+</section>
 
-    <h1>BEM-VINDO AO<br>AB FITNESS</h1>
+<!-- CADASTRO -->
+<section id="formulario" class="tela">
+ <div class="logo">AB FITNESS</div><div class="linha"></div>
+ <h1 id="tituloCadastro">CADASTRO</h1>
+ <p class="descricao" id="subCadastro">Preencha seus dados.</p>
 
-    <p class="descricao">
-      Sua academia. Sua gestão.<br>
-      Sua evolução.
-    </p>
+ <form id="formCadastro" onsubmit="return enviarCadastro(event)">
+  <div class="grupo">
+   <label id="labelNome">Nome completo</label>
+   <input id="nome" required placeholder="Digite seu nome">
 
-    <div class="botoes">
-      <button class="principal" onclick="abrirTela('acesso')">
-        ENTRAR
-      </button>
+   <div id="campoAcademia" style="display:none">
+    <label>Nome da academia</label>
+    <input id="nomeAcademia" placeholder="Nome da academia">
+    <label>CNPJ da academia</label>
+    <input id="cnpj" placeholder="00.000.000/0000-00">
+   </div>
 
-      <button onclick="abrirTela('cadastro')">
-        CRIAR CONTA
-      </button>
+   <label>Gmail</label>
+   <input id="email" type="email" required placeholder="seuemail@gmail.com">
 
-      <button onclick="abrirTela('sobre')">
-        SOBRE O AB FITNESS
-      </button>
-    </div>
+   <label>WhatsApp</label>
+   <input id="whatsapp" type="tel" placeholder="(00) 00000-0000">
 
-  </section>
+   <label>Senha</label>
+   <input id="senha" type="password" required minlength="8" placeholder="Mínimo de 8 caracteres">
 
-  <!-- TELA DE ACESSO -->
-  <section id="acesso" class="tela">
+   <label>Confirmar senha</label>
+   <input id="confirmarSenha" type="password" required placeholder="Digite a senha novamente">
+  </div>
 
-    <div class="logo">AB FITNESS</div>
-    <div class="linha"></div>
+  <div style="text-align:left;margin-top:22px">
+   <label>COMO DESEJA RECEBER O CÓDIGO?</label>
 
-    <h1>ESCOLHA SEU ACESSO</h1>
+   <div class="opcao selecionada" id="opWhats" onclick="escolher('whatsapp')">
+    <span>📱 Receber pelo WhatsApp</span>
+    <span class="visto">✓</span>
+   </div>
 
-    <p class="descricao">
-      Como deseja entrar no sistema?
-    </p>
+   <div class="opcao" id="opEmail" onclick="escolher('email')">
+    <span>✉️ NÃO TENHO WHATSAPP — receber pelo Gmail</span>
+    <span class="visto">✓</span>
+   </div>
+  </div>
 
-    <div class="botoes">
+  <div id="avisoEnvio" class="aviso"></div>
 
-      <button class="principal"
-      onclick="alert('LOGIN PESSOAL EM DESENVOLVIMENTO')">
-        ENTRAR COMO PESSOAL
-      </button>
+  <button class="principal" type="submit" style="margin-top:22px">CONTINUAR CADASTRO</button>
+ </form>
+ <button class="voltar" onclick="abrir('cadastro')">← VOLTAR</button>
+</section>
 
-      <button
-      onclick="alert('LOGIN DE ACADEMIA EM DESENVOLVIMENTO')">
-        ENTRAR COMO ACADEMIA
-      </button>
+<!-- CONFIRMAÇÃO -->
+<section id="confirmacao" class="tela">
+ <div class="logo">AB FITNESS</div><div class="linha"></div>
+ <h1>CONFIRMAÇÃO</h1>
+ <p class="descricao" id="textoConfirmacao">
+  Digite o código recebido.
+ </p>
+ <input class="codigo" id="codigo" inputmode="numeric" maxlength="6" placeholder="000000">
+ <button class="principal" onclick="validarCodigo()">CONFIRMAR CÓDIGO</button>
+ <div id="resultadoCodigo" class="aviso"></div>
+ <button class="voltar" onclick="abrir('formulario')">← VOLTAR</button>
+</section>
 
-    </div>
+<!-- SOBRE -->
+<section id="sobre" class="tela">
+ <div class="logo">AB FITNESS</div><div class="linha"></div>
+ <h1>SOBRE O SISTEMA</h1>
+ <p class="descricao">Uma plataforma desenvolvida para facilitar a gestão de academias, alunos e equipes.</p>
+ <button class="voltar" onclick="abrir('inicio')">← VOLTAR</button>
+</section>
 
-    <button class="voltar" onclick="abrirTela('inicio')">
-      ← VOLTAR
-    </button>
-
-  </section>
-
-  <!-- TELA CADASTRO -->
-  <section id="cadastro" class="tela">
-
-    <div class="logo">AB FITNESS</div>
-    <div class="linha"></div>
-
-    <h1>CRIAR CONTA</h1>
-
-    <p class="descricao">
-      Escolha o tipo de cadastro.
-    </p>
-
-    <div class="botoes">
-      <button class="principal"
-      onclick="alert('CADASTRO PESSOAL EM DESENVOLVIMENTO')">
-        CONTA PESSOAL
-      </button>
-
-      <button
-      onclick="alert('CADASTRO DE ACADEMIA EM DESENVOLVIMENTO')">
-        CONTA ACADEMIA
-      </button>
-    </div>
-
-    <button class="voltar" onclick="abrirTela('inicio')">
-      ← VOLTAR
-    </button>
-
-  </section>
-
-  <!-- TELA SOBRE -->
-  <section id="sobre" class="tela">
-
-    <div class="logo">AB FITNESS</div>
-    <div class="linha"></div>
-
-    <h1>SOBRE O SISTEMA</h1>
-
-    <p class="descricao">
-      Uma plataforma desenvolvida para facilitar
-      a gestão de academias, alunos e equipes.
-    </p>
-
-    <button class="voltar" onclick="abrirTela('inicio')">
-      ← VOLTAR
-    </button>
-
-  </section>
-
-  <footer>AB FITNESS © 2026</footer>
-
+<footer>AB FITNESS © 2026</footer>
 </main>
 
 <script>
-function abrirTela(id) {
-  document.querySelectorAll('.tela').forEach(tela => {
-    tela.classList.remove('ativa');
-  });
+let tipoCadastro = "pessoal";
+let metodo = "whatsapp";
 
-  document.getElementById(id).classList.add('ativa');
+function abrir(id){
+ document.querySelectorAll('.tela').forEach(t=>t.classList.remove('ativa'));
+ document.getElementById(id).classList.add('ativa');
+}
+
+function mensagem(texto){
+ alert(texto);
+}
+
+function preparar(tipo){
+ tipoCadastro=tipo;
+ document.getElementById('formCadastro').reset();
+ document.getElementById('avisoEnvio').classList.remove('mostrar');
+ document.getElementById('resultadoCodigo').classList.remove('mostrar');
+ document.getElementById('codigo').value='';
+ document.getElementById('campoAcademia').style.display=
+  tipo==='academia'?'block':'none';
+ document.getElementById('tituloCadastro').textContent=
+  tipo==='academia'?'CADASTRO DE ACADEMIA':'CADASTRO PESSOAL';
+ document.getElementById('subCadastro').textContent=
+  tipo==='academia'?'Informe os dados do responsável e da academia.':'Informe seus dados pessoais.';
+ metodo='whatsapp';
+ atualizarOpcoes();
+ abrir('formulario');
+}
+
+function escolher(opcao){
+ metodo=opcao;
+ atualizarOpcoes();
+}
+
+function atualizarOpcoes(){
+ document.getElementById('opWhats').classList.toggle('selecionada',metodo==='whatsapp');
+ document.getElementById('opEmail').classList.toggle('selecionada',metodo==='email');
+}
+
+function enviarCadastro(event){
+ event.preventDefault();
+
+ const nome=document.getElementById('nome').value.trim();
+ const email=document.getElementById('email').value.trim();
+ const whatsapp=document.getElementById('whatsapp').value.trim();
+ const senha=document.getElementById('senha').value;
+ const confirmar=document.getElementById('confirmarSenha').value;
+
+ if(senha!==confirmar){
+  alert('As senhas não coincidem.');
+  return false;
+ }
+
+ if(metodo==='whatsapp' && whatsapp.length<10){
+  alert('Informe um WhatsApp válido ou escolha NÃO TENHO WHATSAPP.');
+  return false;
+ }
+
+ if(tipoCadastro==='academia'){
+  const nomeAcademia=document.getElementById('nomeAcademia').value.trim();
+  const cnpj=document.getElementById('cnpj').value.trim();
+  if(!nomeAcademia || !cnpj){
+   alert('Preencha o nome e o CNPJ da academia.');
+   return false;
+  }
+ }
+
+ // Demonstração: não envia códigos nem cria contas reais.
+ document.getElementById('textoConfirmacao').textContent=
+  metodo==='email'
+  ? 'A confirmação será enviada ao Gmail cadastrado: '+email
+  : 'A confirmação será enviada ao WhatsApp cadastrado: '+whatsapp;
+
+ document.getElementById('avisoEnvio').textContent=
+  'A escolha foi registrada nesta demonstração. O envio real depende da conexão com um serviço de e-mail ou WhatsApp.';
+ document.getElementById('avisoEnvio').classList.add('mostrar');
+
+ abrir('confirmacao');
+ return false;
+}
+
+function validarCodigo(){
+ document.getElementById('resultadoCodigo').textContent=
+  'O envio e a validação de códigos ainda não estão conectados. Esta tela é uma demonstração.';
+ document.getElementById('resultadoCodigo').classList.add('mostrar');
 }
 </script>
-
 </body>
 </html>
