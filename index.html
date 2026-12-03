@@ -34,6 +34,7 @@ button{
 }
 button:active{transform:scale(.97)}
 button:hover{background:#39145d}
+button:disabled{opacity:.5;cursor:wait}
 .principal{background:linear-gradient(100deg,#792bd0,#a64aff);border:0}
 .voltar{border:0;color:#bd83ff;margin-top:12px}
 input{
@@ -59,7 +60,6 @@ label{display:block;text-align:left;color:#cbb9df;font-size:12px;margin-top:12px
  color:#dfcaff;font-size:13px;line-height:1.5;
 }
 .aviso.mostrar{display:block}
-.codigo{font-size:22px;letter-spacing:8px;text-align:center}
 .sucesso-icone{
  width:85px;height:85px;border-radius:50%;
  border:2px solid #a34dff;color:#bd83ff;
@@ -125,6 +125,7 @@ footer{margin-top:35px;color:#71647f;font-size:10px;letter-spacing:2px}
    <div id="campoAcademia" style="display:none">
     <label>Nome da academia</label>
     <input id="nomeAcademia" placeholder="Nome da academia">
+
     <label>CNPJ da academia</label>
     <input id="cnpj" placeholder="00.000.000/0000-00">
    </div>
@@ -143,35 +144,48 @@ footer{margin-top:35px;color:#71647f;font-size:10px;letter-spacing:2px}
   </div>
 
   <div style="text-align:left;margin-top:22px">
-   <label>COMO DESEJA RECEBER O CÓDIGO?</label>
+   <label>COMO DESEJA RECEBER A CONFIRMAÇÃO?</label>
+
    <div class="opcao selecionada" id="opWhats" onclick="escolher('whatsapp')">
     <span>📱 Receber pelo WhatsApp</span><span class="visto">✓</span>
    </div>
+
    <div class="opcao" id="opEmail" onclick="escolher('email')">
     <span>✉️ NÃO TENHO WHATSAPP — receber pelo Gmail</span>
     <span class="visto">✓</span>
    </div>
   </div>
 
-  <button class="principal" type="submit" style="margin-top:22px">CONTINUAR CADASTRO</button>
+  <button class="principal" id="botaoCadastro" type="submit" style="margin-top:22px">
+   CONTINUAR CADASTRO
+  </button>
  </form>
+
  <button class="voltar" onclick="abrir('cadastro')">← VOLTAR</button>
+ <div id="avisoCadastro" class="aviso"></div>
 </section>
 
 <section id="confirmacao" class="tela">
  <div class="logo">AB FITNESS</div><div class="linha"></div>
- <h1>CONFIRMAÇÃO</h1>
- <p class="descricao" id="textoConfirmacao">Digite o código demonstrativo.</p>
- <input class="codigo" id="codigo" inputmode="numeric" maxlength="6" placeholder="000000">
+ <h1>CONFIRMAÇÃO DE E-MAIL</h1>
+ <p class="descricao" id="textoConfirmacao">
+  Confira sua caixa de entrada.
+ </p>
 
  <div class="aviso mostrar">
-  CÓDIGO DE TESTE: <strong>123456</strong><br>
-  Esta é uma demonstração. Nenhuma mensagem real foi enviada.
+  Enviamos um link de confirmação para seu e-mail.
+  Abra a mensagem e clique no link para confirmar sua conta.
+  Confira também a pasta de spam.
  </div>
 
- <button class="principal" onclick="validarCodigo()" style="margin-top:18px">CONFIRMAR CÓDIGO</button>
+ <button class="principal" onclick="verificarEmailConfirmado()" style="margin-top:18px">
+  JÁ CONFIRMEI MEU E-MAIL
+ </button>
+
+ <button onclick="reenviarVerificacao()">REENVIAR E-MAIL</button>
+
  <div id="resultadoCodigo" class="aviso"></div>
- <button class="voltar" onclick="abrir('formulario')">← VOLTAR</button>
+ <button class="voltar" onclick="abrir('inicio')">VOLTAR AO INÍCIO</button>
 </section>
 
 <section id="sucesso" class="tela">
@@ -180,18 +194,13 @@ footer{margin-top:35px;color:#71647f;font-size:10px;letter-spacing:2px}
  <div class="sucesso-icone">✓</div>
  <h1>CADASTRO CONCLUÍDO!</h1>
  <p class="descricao">
-  A confirmação demonstrativa foi concluída.<br>
+  Sua conta foi confirmada.<br>
   Bem-vindo ao AB FITNESS!
  </p>
- <button class="principal" onclick="abrir('acesso')">
-  IR PARA O LOGIN
- </button>
- <button class="voltar" onclick="abrir('inicio')">
-  VOLTAR AO INÍCIO
- </button>
+ <button class="principal" onclick="abrir('acesso')">IR PARA O LOGIN</button>
+ <button class="voltar" onclick="abrir('inicio')">VOLTAR AO INÍCIO</button>
 </section>
 
-<!-- NOVA TELA DE LOGIN -->
 <section id="login" class="tela">
  <div class="logo">AB FITNESS</div>
  <div class="linha"></div>
@@ -208,58 +217,131 @@ footer{margin-top:35px;color:#71647f;font-size:10px;letter-spacing:2px}
    <input id="loginSenha" type="password" required placeholder="Digite sua senha">
   </div>
 
-  <button type="button" onclick="mostrarSenha()">
-   MOSTRAR / OCULTAR SENHA
-  </button>
+  <button type="button" onclick="mostrarSenha()">MOSTRAR / OCULTAR SENHA</button>
 
   <button type="button" class="voltar" onclick="recuperarSenha()">
    ESQUECI MINHA SENHA
   </button>
 
-  <button class="principal" type="submit" style="margin-top:18px">
+  <button class="principal" id="botaoLogin" type="submit" style="margin-top:18px">
    ENTRAR
   </button>
  </form>
 
  <div id="avisoLogin" class="aviso"></div>
-
  <button class="voltar" onclick="abrir('acesso')">← VOLTAR</button>
 </section>
 
 <section id="sobre" class="tela">
  <div class="logo">AB FITNESS</div><div class="linha"></div>
  <h1>SOBRE O SISTEMA</h1>
- <p class="descricao">Uma plataforma desenvolvida para facilitar a gestão de academias, alunos e equipes.</p>
+ <p class="descricao">
+  Uma plataforma desenvolvida para facilitar a gestão de academias, alunos e equipes.
+ </p>
  <button class="voltar" onclick="abrir('inicio')">← VOLTAR</button>
 </section>
 
 <footer>AB FITNESS © 2026</footer>
 </main>
 
-<script>
-let tipoCadastro="pessoal";
-let metodo="whatsapp";
-let tipoLogin="pessoal";
+<script type="module">
+import { initializeApp }
+ from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ sendEmailVerification,
+ sendPasswordResetEmail,
+ signOut,
+ reload
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ setDoc,
+ getDoc,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+// CONFIGURAÇÃO DO PROJETO AB FITNESS
+const firebaseConfig = {
+ apiKey: "AIzaSyCS2kx65np-9uQaeBuZskFegewaXNTjv1w",
+ authDomain: "ab-fitines.firebaseapp.com",
+ projectId: "ab-fitines",
+ storageBucket: "ab-fitines.firebasestorage.app",
+ messagingSenderId: "934980401328",
+ appId: "1:934980401328:web:34edea8e74f87d2115a375",
+ measurementId: "G-ZCX76LMREK"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let tipoCadastro = "pessoal";
+let metodo = "whatsapp";
+let tipoLogin = "pessoal";
 
 function abrir(id){
- document.querySelectorAll('.tela').forEach(t=>t.classList.remove('ativa'));
- document.getElementById(id).classList.add('ativa');
+ document.querySelectorAll(".tela").forEach(t=>t.classList.remove("ativa"));
+ document.getElementById(id).classList.add("ativa");
+}
+
+function mostrarAviso(id,mensagem){
+ const aviso=document.getElementById(id);
+ aviso.textContent=mensagem;
+ aviso.classList.add("mostrar");
+}
+
+function esconderAviso(id){
+ document.getElementById(id).classList.remove("mostrar");
+}
+
+function mensagemErro(erro){
+ const codigo=erro.code || "";
+
+ const mensagens={
+  "auth/email-already-in-use":"Este e-mail já possui uma conta.",
+  "auth/invalid-email":"O e-mail informado não é válido.",
+  "auth/weak-password":"A senha precisa ter pelo menos 8 caracteres.",
+  "auth/invalid-credential":"E-mail ou senha incorretos.",
+  "auth/user-not-found":"Não encontramos essa conta.",
+  "auth/wrong-password":"Senha incorreta.",
+  "auth/too-many-requests":"Muitas tentativas. Aguarde um pouco.",
+  "auth/network-request-failed":"Falha de conexão. Confira sua internet.",
+  "auth/unauthorized-domain":"Este domínio ainda não está autorizado no Firebase.",
+  "permission-denied":"O Firestore bloqueou a operação. Confira as regras.",
+  "unavailable":"O banco está temporariamente indisponível."
+ };
+
+ return mensagens[codigo] || ("Não foi possível concluir. Código: "+codigo);
 }
 
 function preparar(tipo){
  tipoCadastro=tipo;
- document.getElementById('formCadastro').reset();
- document.getElementById('resultadoCodigo').classList.remove('mostrar');
- document.getElementById('codigo').value='';
- document.getElementById('campoAcademia').style.display=
-  tipo==='academia'?'block':'none';
- document.getElementById('tituloCadastro').textContent=
-  tipo==='academia'?'CADASTRO DE ACADEMIA':'CADASTRO PESSOAL';
- document.getElementById('subCadastro').textContent=
-  tipo==='academia'?'Informe os dados do responsável e da academia.':'Informe seus dados pessoais.';
- metodo='whatsapp';
+ document.getElementById("formCadastro").reset();
+ esconderAviso("avisoCadastro");
+
+ document.getElementById("campoAcademia").style.display =
+  tipo==="academia" ? "block" : "none";
+
+ document.getElementById("nomeAcademia").required = tipo==="academia";
+ document.getElementById("cnpj").required = tipo==="academia";
+
+ document.getElementById("tituloCadastro").textContent =
+  tipo==="academia" ? "CADASTRO DE ACADEMIA" : "CADASTRO PESSOAL";
+
+ document.getElementById("subCadastro").textContent =
+  tipo==="academia"
+  ? "Informe os dados do responsável e da academia."
+  : "Informe seus dados pessoais.";
+
+ metodo="email";
  atualizarOpcoes();
- abrir('formulario');
+ abrir("formulario");
 }
 
 function escolher(opcao){
@@ -268,105 +350,225 @@ function escolher(opcao){
 }
 
 function atualizarOpcoes(){
- document.getElementById('opWhats').classList.toggle('selecionada',metodo==='whatsapp');
- document.getElementById('opEmail').classList.toggle('selecionada',metodo==='email');
+ document.getElementById("opWhats").classList.toggle("selecionada",metodo==="whatsapp");
+ document.getElementById("opEmail").classList.toggle("selecionada",metodo==="email");
 }
 
-function enviarCadastro(event){
+async function enviarCadastro(event){
  event.preventDefault();
 
- const whatsapp=document.getElementById('whatsapp').value.trim();
- const senha=document.getElementById('senha').value;
- const confirmar=document.getElementById('confirmarSenha').value;
+ const botao=document.getElementById("botaoCadastro");
+ esconderAviso("avisoCadastro");
+
+ const nome=document.getElementById("nome").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const whatsapp=document.getElementById("whatsapp").value.trim();
+ const senha=document.getElementById("senha").value;
+ const confirmar=document.getElementById("confirmarSenha").value;
+ const nomeAcademia=document.getElementById("nomeAcademia").value.trim();
+ const cnpj=document.getElementById("cnpj").value.trim();
 
  if(senha!==confirmar){
-  alert('As senhas não coincidem.');
+  mostrarAviso("avisoCadastro","As senhas não coincidem.");
   return false;
  }
 
- if(metodo==='whatsapp' && whatsapp.length<10){
-  alert('Informe um WhatsApp válido ou escolha NÃO TENHO WHATSAPP.');
+ if(metodo==="whatsapp"){
+  mostrarAviso("avisoCadastro","A confirmação por WhatsApp ainda não está integrada. Escolha a opção de confirmação pelo Gmail.");
   return false;
  }
 
- if(tipoCadastro==='academia'){
-  const nomeAcademia=document.getElementById('nomeAcademia').value.trim();
-  const cnpj=document.getElementById('cnpj').value.trim();
-  if(!nomeAcademia || !cnpj){
-   alert('Preencha o nome e o CNPJ da academia.');
-   return false;
+ if(tipoCadastro==="academia" && (!nomeAcademia || !cnpj)){
+  mostrarAviso("avisoCadastro","Preencha o nome e o CNPJ da academia.");
+  return false;
+ }
+
+ botao.disabled=true;
+ botao.textContent="CRIANDO CONTA...";
+
+ try{
+  const credencial=await createUserWithEmailAndPassword(auth,email,senha);
+  const usuario=credencial.user;
+
+  const perfil={
+   nome:nome,
+   email:email,
+   tipoConta:tipoCadastro,
+   whatsapp:whatsapp,
+   criadoEm:serverTimestamp()
+  };
+
+  if(tipoCadastro==="academia"){
+   perfil.nomeAcademia=nomeAcademia;
   }
+
+  // O CNPJ não é armazenado nesta versão inicial.
+  // Nunca salvar a senha no Firestore.
+  await setDoc(doc(db,"users",usuario.uid),perfil);
+
+  await sendEmailVerification(usuario);
+
+  document.getElementById("textoConfirmacao").textContent =
+   "Enviamos um link de confirmação para: "+email;
+
+  document.getElementById("resultadoCodigo").classList.remove("mostrar");
+  abrir("confirmacao");
+
+ }catch(erro){
+  console.error(erro);
+  mostrarAviso("avisoCadastro",mensagemErro(erro));
+ }finally{
+  botao.disabled=false;
+  botao.textContent="CONTINUAR CADASTRO";
  }
 
- const email=document.getElementById('email').value.trim();
-
- document.getElementById('textoConfirmacao').textContent=
-  metodo==='email'
-  ? 'Confirme o Gmail cadastrado: '+email
-  : 'Confirme o WhatsApp cadastrado: '+whatsapp;
-
- document.getElementById('codigo').value='';
- abrir('confirmacao');
  return false;
 }
 
-function validarCodigo(){
- const codigo=document.getElementById('codigo').value.trim();
- const resultado=document.getElementById('resultadoCodigo');
+async function verificarEmailConfirmado(){
+ const usuario=auth.currentUser;
 
- if(codigo==='123456'){
-  resultado.classList.remove('mostrar');
-  abrir('sucesso');
- }else{
-  resultado.textContent='Código incorreto. Confira e tente novamente.';
-  resultado.classList.add('mostrar');
+ if(!usuario){
+  mostrarAviso("resultadoCodigo","Sua sessão expirou. Entre novamente depois de confirmar seu e-mail.");
+  return;
+ }
+
+ try{
+  await reload(usuario);
+
+  if(usuario.emailVerified){
+   esconderAviso("resultadoCodigo");
+   abrir("sucesso");
+  }else{
+   mostrarAviso("resultadoCodigo","Ainda não identificamos a confirmação. Abra o link enviado ao seu Gmail e tente novamente.");
+  }
+ }catch(erro){
+  mostrarAviso("resultadoCodigo",mensagemErro(erro));
  }
 }
 
-/* NOVAS FUNÇÕES DO LOGIN */
+async function reenviarVerificacao(){
+ const usuario=auth.currentUser;
+
+ if(!usuario){
+  mostrarAviso("resultadoCodigo","Sua sessão expirou. Faça login para solicitar outra confirmação.");
+  return;
+ }
+
+ try{
+  await sendEmailVerification(usuario);
+  mostrarAviso("resultadoCodigo","Novo e-mail de confirmação enviado. Confira sua caixa de entrada e o spam.");
+ }catch(erro){
+  mostrarAviso("resultadoCodigo",mensagemErro(erro));
+ }
+}
 
 function abrirLogin(tipo){
  tipoLogin=tipo;
 
- document.getElementById('tituloLogin').textContent=
-  tipo==='academia'?'LOGIN DA ACADEMIA':'LOGIN PESSOAL';
+ document.getElementById("tituloLogin").textContent =
+  tipo==="academia" ? "LOGIN DA ACADEMIA" : "LOGIN PESSOAL";
 
- document.getElementById('subLogin').textContent=
-  tipo==='academia'
-  ?'Entre com o Gmail e a senha da conta da academia.'
-  :'Entre com o Gmail e a senha da sua conta pessoal.';
+ document.getElementById("subLogin").textContent =
+  tipo==="academia"
+  ? "Entre com o Gmail e a senha da conta da academia."
+  : "Entre com o Gmail e a senha da sua conta pessoal.";
 
- document.getElementById('loginEmail').value='';
- document.getElementById('loginSenha').value='';
- document.getElementById('loginSenha').type='password';
- document.getElementById('avisoLogin').classList.remove('mostrar');
+ document.getElementById("loginEmail").value="";
+ document.getElementById("loginSenha").value="";
+ document.getElementById("loginSenha").type="password";
+ esconderAviso("avisoLogin");
 
- abrir('login');
+ abrir("login");
 }
 
 function mostrarSenha(){
- const campo=document.getElementById('loginSenha');
- campo.type=campo.type==='password'?'text':'password';
+ const campo=document.getElementById("loginSenha");
+ campo.type=campo.type==="password" ? "text" : "password";
 }
 
-function recuperarSenha(){
- const aviso=document.getElementById('avisoLogin');
- aviso.textContent=
-  'A recuperação de senha será disponibilizada quando conectarmos o sistema de contas.';
- aviso.classList.add('mostrar');
+async function recuperarSenha(){
+ const email=document.getElementById("loginEmail").value.trim();
+
+ if(!email){
+  mostrarAviso("avisoLogin","Digite seu Gmail no campo acima antes de solicitar a recuperação.");
+  return;
+ }
+
+ try{
+  await sendPasswordResetEmail(auth,email);
+  mostrarAviso("avisoLogin","Se existir uma conta com esse e-mail, você receberá as instruções de recuperação. Confira também o spam.");
+ }catch(erro){
+  mostrarAviso("avisoLogin",mensagemErro(erro));
+ }
 }
 
-function fazerLogin(event){
+async function fazerLogin(event){
  event.preventDefault();
 
- const aviso=document.getElementById('avisoLogin');
+ const botao=document.getElementById("botaoLogin");
+ const aviso=document.getElementById("avisoLogin");
+ esconderAviso("avisoLogin");
 
- aviso.textContent=
-  'A tela de login está pronta! A autenticação real ainda precisa ser conectada ao banco de dados. Nenhuma senha foi salva ou enviada.';
+ const email=document.getElementById("loginEmail").value.trim();
+ const senha=document.getElementById("loginSenha").value;
 
- aviso.classList.add('mostrar');
+ botao.disabled=true;
+ botao.textContent="ENTRANDO...";
+
+ try{
+  const credencial=await signInWithEmailAndPassword(auth,email,senha);
+  const usuario=credencial.user;
+
+  await reload(usuario);
+
+  if(!usuario.emailVerified){
+   mostrarAviso("avisoLogin","Confirme seu e-mail antes de entrar. Confira a mensagem enviada ao Gmail.");
+   await signOut(auth);
+   return false;
+  }
+
+  const perfilRef=doc(db,"users",usuario.uid);
+  const perfilSnap=await getDoc(perfilRef);
+
+  if(!perfilSnap.exists()){
+   mostrarAviso("avisoLogin","Não encontramos o perfil desta conta no banco. Entre em contato com o responsável pelo sistema.");
+   await signOut(auth);
+   return false;
+  }
+
+  const perfil=perfilSnap.data();
+
+  if(perfil.tipoConta!==tipoLogin){
+   mostrarAviso("avisoLogin","Esta conta não corresponde ao tipo de acesso escolhido.");
+   await signOut(auth);
+   return false;
+  }
+
+  mostrarAviso("avisoLogin","Login realizado! A autenticação está funcionando. O painel da conta será a próxima etapa.");
+
+ }catch(erro){
+  console.error(erro);
+  mostrarAviso("avisoLogin",mensagemErro(erro));
+ }finally{
+  botao.disabled=false;
+  botao.textContent="ENTRAR";
+ }
+
  return false;
 }
+
+window.abrir=abrir;
+window.preparar=preparar;
+window.escolher=escolher;
+window.enviarCadastro=enviarCadastro;
+window.verificarEmailConfirmado=verificarEmailConfirmado;
+window.reenviarVerificacao=reenviarVerificacao;
+window.abrirLogin=abrirLogin;
+window.mostrarSenha=mostrarSenha;
+window.recuperarSenha=recuperarSenha;
+window.fazerLogin=fazerLogin;
 </script>
 </body>
-</html>
+ </html>
+ 
